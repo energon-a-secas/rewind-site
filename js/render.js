@@ -25,8 +25,10 @@ export function dropBlobUrl(id) {
 }
 
 function badge(snap) {
-  const label = snap.source === 'git' ? snap.commit : snap.source;
-  return `<span class="rw-badge rw-badge--${escHtml(snap.source)}">${escHtml(label)}</span>`;
+  // "live" alone reads as "this is the site today": it is a copy, of that date.
+  const label = { git: snap.commit, live: 'live copy' }[snap.source] || snap.source;
+  const from = { git: 'Rebuilt from git history', live: `A copy of the live page, taken ${fmtDate(snap.date)}`, browser: 'Captured in this browser' }[snap.source] || '';
+  return `<span class="rw-badge rw-badge--${escHtml(snap.source)}" title="${escHtml(from)}">${escHtml(label)}</span>`;
 }
 
 function thumb(snap) {
