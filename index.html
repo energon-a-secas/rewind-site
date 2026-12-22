@@ -35,6 +35,7 @@
   <link rel="stylesheet" href="css/style.css">
   <!-- Neorgon Header Kit (vendored; ?header=live swaps CSS to CDN). Keep after style.css. The kit owns the header. -->
   <script>(function(){var m=location.search.match(/[?&]theme=([\w-]+)/)||document.cookie.match(/(?:^|;\s*)neo_theme=([\w-]+)/);if(m&&m[1]!=='default')document.documentElement.dataset.theme=decodeURIComponent(m[1]);})();</script>
+  <link rel="stylesheet" href="css/neorgon-states.css">
   <link rel="stylesheet" href="css/neorgon-header.css">
   <link rel="stylesheet" href="css/neorgon-themes.css">
   <link rel="stylesheet" href="https://cdn.neorgon.org/v1.0.0/header/season.css">
@@ -92,6 +93,7 @@
   </header>
 
   <main id="main">
+    <div id="archiveStatus" class="neo-status" role="status"><span>Opening the archive…</span></div>
     <div class="rw-shell">
       <aside class="rw-rail" id="railEl" aria-label="Archived sites"></aside>
       <section class="rw-content" id="contentEl"></section>
@@ -143,7 +145,7 @@
           the filmstrip, and the old design loads in the stage, fully clickable.</p>
         <ul class="rw-help-list">
           <li><span class="rw-badge rw-badge--git">a1b2c3d</span> extracted from that commit of the project's git history</li>
-          <li><span class="rw-badge rw-badge--live">live</span> mirrored from the live domain by the CLI</li>
+          <li><span class="rw-badge rw-badge--live">live copy</span> mirrored from the live domain by the CLI</li>
           <li><span class="rw-badge rw-badge--browser">browser</span> captured right here, stored only in this browser</li>
         </ul>
         <p class="rw-hint">The archive is built by the CLI and committed to the repo:</p>

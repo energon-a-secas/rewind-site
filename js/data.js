@@ -6,14 +6,11 @@
 const DB_NAME = 'rewind';
 const STORE = 'snapshots';
 
+/** Throws when the archive list cannot be read: that is not an empty archive. */
 export async function loadManifest() {
-  try {
-    const res = await fetch('data/manifest.json', { cache: 'no-cache' });
-    if (!res.ok) return null;
-    return await res.json();
-  } catch {
-    return null;
-  }
+  const res = await fetch('data/manifest.json', { cache: 'no-cache' });
+  if (!res.ok) throw new Error(`The archive list answered ${res.status}`);
+  return res.json();
 }
 
 function idbOpen() {
